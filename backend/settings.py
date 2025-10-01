@@ -1,9 +1,7 @@
-# from python_decouple import config, Csv
 from pathlib import Path
 import os
 from datetime import timedelta
 from decouple import config
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 CORS_ALLOW_CREDENTIALS = True
@@ -12,19 +10,16 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
     "https://winnersclubx.netlify.app",  # A common alternative for local host
     "https://mlm-pmif.onrender.com",
-    # Add your deployed frontend URL here when you have one (e.g., "https://your-frontend-domain.com")
+   
 ]
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
 # SECRET_KEY = 'django-insecure-5*(zbso#o2n0ur6wt1-2ku#r^!ev0m9=ob8y67d1u37522s@rr'
 SECRET_KEY = config('DJANGO_SECRET_KEY') 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = True
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = ["mlm-pmif.onrender.com", '127.0.0.1:8000', '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ["mlm-pmif.onrender.com",'mlm-winnersclub.onrender.com', '127.0.0.1:8000', '127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -161,13 +156,13 @@ USE_TZ = True
 # EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=True, cast=bool)
 # EMAIL_USE_SSL = config("EMAIL_USE_SSL", default=False, cast=bool) # <-- Ensures no conflict with TLS
 
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'smtp.gmail.com'
-# EMAIL_PORT = 587
-# EMAIL_USE_TLS = True
-# EMAIL_HOST_USER = 'zecserbusiness@gmail.com'
-# EMAIL_HOST_PASSWORD = 'wlsx ausq sxkm qxhr'
-# DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'zecserbusiness@gmail.com'
+EMAIL_HOST_PASSWORD = 'wlsx ausq sxkm qxhr'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 # # Email Settings
 # EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
@@ -181,17 +176,17 @@ USE_TZ = True
 
 # DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 # Email Settings (Consolidated and Corrected)
-EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
-EMAIL_HOST = config("EMAIL_HOST")
-EMAIL_PORT = config("EMAIL_PORT", default=587, cast=int)
-EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=True, cast=bool)
-EMAIL_USE_SSL = config("EMAIL_USE_SSL", default=False, cast=bool) # <-- Ensures no conflict with TLS
+# EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
+# EMAIL_HOST = config("EMAIL_HOST")
+# EMAIL_PORT = config("EMAIL_PORT", default=587, cast=int)
+# EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=True, cast=bool)
+# EMAIL_USE_SSL = config("EMAIL_USE_SSL", default=False, cast=bool) # <-- Ensures no conflict with TLS
 
-# These pull from Render Env Vars
-EMAIL_HOST_USER = config("EMAIL_HOST_USER") 
-EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD") 
+# # These pull from Render Env Vars
+# EMAIL_HOST_USER = config("EMAIL_HOST_USER") 
+# EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD") 
 
-DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
+# DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 # EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
 # EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
 # EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
@@ -221,9 +216,6 @@ STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-# MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 # STATIC_URL = 'static/'
 
